@@ -1,0 +1,16 @@
+# Design reference (large SVG)
+VisionShield.svg
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+
+# Runtime & IDE
+backend/uploads/
+.vscode/
+.vercel/
+.DS_Store
+Thumbs.db

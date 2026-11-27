@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vision Shield — Retinal AI Screening</title>
+    <link rel="icon" type="image/png" href="/assets/logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <div class="app-shell">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar" id="sidebar" aria-label="Primary navigation">
+            <div class="sidebar-brand">
+                <div class="brand-mark">
+                    <img src="/assets/logo.png" alt="Vision Shield logo">
+                </div>
+                <div class="brand-text">
+                    <span class="brand-name">Vision Shield</span>
+                    <span class="brand-sub">Retinal AI Screening</span>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <button type="button" class="nav-item active" data-nav="dashboard">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+                        <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+                        <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+                        <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+                    </svg>
+                    <span>Dashboard</span>
+                </button>
+
+                <button type="button" class="nav-item" data-nav="screening">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/>
+                        <circle cx="12" cy="13" r="3"/>
+                    </svg>
+                    <span>New Screening</span>
+                </button>
+
+                <button type="button" class="nav-item" data-nav="results">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="3" y="3" width="18" height="18" rx="2"/>
+                        <path d="M8 15v-3"/>
+                        <path d="M12 15V9"/>
+                        <path d="M16 15v-5"/>
+                    </svg>
+                    <span>Screening Results</span>
+                    <span class="nav-badge" id="nav-results-badge" hidden></span>
+                </button>
+
+                <button type="button" class="nav-item" data-nav="about">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="9"/>
+                        <path d="M12 16v-4"/>
+                        <path d="M12 8h.01"/>
+                    </svg>
+                    <span>About Vision Shield</span>
+                </button>
+
+                <button type="button" class="nav-item" data-nav="settings">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="3"/>
+                        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.79 1 1.51 1H21a2 2 0 1 1 0 4h-.09c-.72 0-1.25.4-1.51 1z"/>
+                    </svg>
+                    <span>Settings</span>
+                </button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="educational-card">
+                    <div class="educational-header">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M12 3L19 6V11C19 15.8 16 19.9 12 21C8 19.9 5 15.8 5 11V6L12 3Z"/>
+                            <path d="M9.5 12l1.75 1.75L15 10"/>
+                        </svg>
+                        <span>Educational Aid</span>
+                    </div>
+                    <p>Screening estimates only. Not for clinical diagnosis.</p>
+                </div>
+            </div>
+        </aside>
+
+        <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+        <!-- Main Workspace -->
+        <div class="main-workspace">
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Open navigation menu" aria-expanded="false">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="3" y1="6" x2="21" y2="6"/>
+                            <line x1="3" y1="12" x2="21" y2="12"/>
+                            <line x1="3" y1="18" x2="21" y2="18"/>
+                        </svg>
+                    </button>
+                    <div class="topbar-titles">
+                        <h1 class="topbar-title" id="topbar-title">Dashboard</h1>
+                        <p class="topbar-subtitle" id="topbar-subtitle">AI-assisted bilateral retinal fundus screening overview</p>
+                    </div>
+                </div>
+
+                <div class="topbar-profile">
+                    <div class="profile-meta">
+                        <div class="profile-name" id="profile-name">Dr. Elena Vance</div>
+                        <div class="profile-role" id="profile-role">Ophthalmology Research</div>
+                    </div>
+                    <img class="profile-avatar" src="/assets/avatar-doctor.jpg" alt="Practitioner profile">
+                </div>
+            </header>
+
+            <main class="content-area">
+                <!-- ====================================================
+                     VIEW 1: DASHBOARD
+                     ==================================================== -->
+                <section class="view-panel active" id="view-dashboard" aria-labelledby="topbar-title">
+                    <div class="card hero-card">
+                        <div class="hero-content">
+                            <span class="pill-badge pill-brand">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M6 18h8"/>
+                                    <path d="M3 22h18"/>
+                                    <path d="M14 22a7 7 0 1 0 0-14h-1"/>
+                                    <path d="M9 14h2"/>
+                                    <path d="M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2Z"/>
+                                    <path d="M12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3"/>
+                                </svg>
+                                Deep Learning Retinal Screening
+                            </span>
+                            <h2>Welcome to Vision Shield</h2>
+                            <p>
+                                Upload bilateral retinal fundus photographs to screen for potential signs of Diabetic Retinopathy, Age-related Macular Degeneration, and Glaucoma with clear, side-by-side eye comparisons.
+                            </p>
+                            <div class="hero-actions">
+                                <button type="button" class="btn btn-primary" data-action="go-screening">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/>
+                                        <circle cx="12" cy="13" r="3"/>
+                                    </svg>
+                                    Start New Screening
+                                </button>
+                                <button type="button" class="btn btn-secondary" id="dashboard-sample-btn">
+                                    View Sample Results
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="sample-case-card" id="dashboard-case-card">
+                            <div class="sample-case-header">
+                                <span class="sample-case-title" id="dashboard-case-label">Sample Fundus Pair</span>
+                                <span class="sample-case-id" id="dashboard-case-id">VS-SAMPLE</span>
+                            </div>
+                            <div class="sample-eyes-grid">
+                                <div class="sample-eye-thumb">
+                                    <img id="dashboard-thumb-left" src="/assets/sample-os.png" alt="Sample Left Eye Fundus">
+                                    <span>Left Eye (OS)</span>
+                                </div>
+                                <div class="sample-eye-thumb">
+                                    <img id="dashboard-thumb-right" src="/assets/sample-od.jpg" alt="Sample Right Eye Fundus">
+                                    <span>Right Eye (OD)</span>
+                                </div>
+                            </div>
+                            <div class="sample-case-footer">
+                                <span class="sample-case-footer-label">Screening Status</span>
+                                <span class="pill-badge pill-brand" id="dashboard-case-status">Ready to Screen</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="section-header-row">
+                        <h3 class="section-title">Screened Retinal Conditions</h3>
+                        <button type="button" class="section-link" data-nav-link="about">Learn about models</button>
+                    </div>
+
+                    <div class="conditions-grid">
+                        <article class="card condition-card">
+                            <div class="condition-card-top">
+                                <div>
+                                    <h4>Diabetic Retinopathy</h4>
+                                    <p class="condition-sub">Vascular &amp; microaneurysm screening</p>
+                                </div>
+                                <div class="icon-tile" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
+                                    </svg>
+                                </div>
+                            </div>
+                            <p class="condition-desc">
+                                Identifies potential retinal vascular changes, hemorrhages, and exudates associated with diabetic eye disease.
+                            </p>
+                        </article>
+
+                        <article class="card condition-card">
+                            <div class="condition-card-top">
+                                <div>
+                                    <h4>Macular Degeneration</h4>
+                                    <p class="condition-sub">Age-related (AMD) evaluation</p>
+                                </div>
+                                <div class="icon-tile" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M3 7V5a2 2 0 0 1 2-2h2"/>
+                                        <path d="M17 3h2a2 2 0 0 1 2 2v2"/>
+                                        <path d="M21 17v2a2 2 0 0 1-2 2h-2"/>
+                                        <path d="M7 21H5a2 2 0 0 1-2-2v-2"/>
+                                        <circle cx="12" cy="12" r="3"/>
+                                    </svg>
+                                </div>
+                            </div>
+                            <p class="condition-desc">
+                                Screens macular regions for drusen deposits and pigmentary variations linked to central vision loss.
+                            </p>
+                        </article>
+
+                        <article class="card condition-card">
+                            <div class="condition-card-top">
+                                <div>
+                                    <h4>Glaucoma</h4>
+                                    <p class="condition-sub">Optic nerve head screening</p>
+                                </div>
+                                <div class="icon-tile" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/>
+                                        <circle cx="12" cy="12" r="3"/>
+                                    </svg>
+                                </div>
+                            </div>
+                            <p class="condition-desc">
+                                Evaluates optic disc morphology and cup-to-disc visual patterns associated with glaucomatous optic neuropathy.
+                            </p>
+                        </article>
+                    </div>
+
+                    <div class="card workflow-card">
+                        <h3>How Screening Works</h3>
+                        <div class="workflow-steps">
+                            <div class="workflow-step">
+                                <span class="step-circle">1</span>
+                                <div>
+                                    <h4>Upload Images</h4>
+                                    <p>Provide Left Eye (OS) and Right Eye (OD) retinal fundus photographs in JPG or PNG format.</p>
+                                </div>
+                            </div>
+                            <div class="workflow-step">
+                                <span class="step-circle">2</span>
+                                <div>
+                                    <h4>AI Analysis</h4>
+                                    <p>Three specialized deep learning models evaluate both eyes independently for screening signals.</p>
+                                </div>
+                            </div>
+                            <div class="workflow-step">
+                                <span class="step-circle">3</span>
+                                <div>
+                                    <h4>Screening Results</h4>
+                                    <p>Review per-eye probability scores, overall REFER / NORMAL status, and general care guidance.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="notice-banner notice-info" role="note">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="9"/>
+                            <path d="M12 16v-4"/>
+                            <path d="M12 8h.01"/>
+                        </svg>
+                        <div>
+                            <strong>Medical Disclaimer:</strong> Vision Shield is a research and educational screening aid, not a diagnostic medical device. AI-generated probability scores are screening estimates and do not replace a comprehensive eye examination by a qualified ophthalmologist.
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ====================================================
+                     VIEW 2: NEW SCREENING / UPLOAD
+                     ==================================================== -->
+                <section class="view-panel" id="view-screening">
+                    <div class="screening-header">
+                        <div>
+                            <h2>New Retinal Screening</h2>
+                            <p>Provide clear, centered fundus photographs for both the Left Eye (OS) and Right Eye (OD). Supported formats: JPG, JPEG, PNG.</p>
+                        </div>
+                        <span class="pill-badge pill-neutral" id="eyes-ready-pill">0 of 2 Eyes Ready</span>
+                    </div>
+
+                    <div class="inline-error-banner" id="upload-error-banner" role="alert">
+                        <div class="inline-error-content">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <circle cx="12" cy="12" r="9"/>
+                                <line x1="12" y1="8" x2="12" y2="12"/>
+                                <line x1="12" y1="16" x2="12.01" y2="16"/>
+                            </svg>
+                            <span id="upload-error-text"></span>
+                        </div>
+                        <button type="button" class="inline-error-close" id="upload-error-close" aria-label="Dismiss error">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="18" y1="6" x2="6" y2="18"/>
+                                <line x1="6" y1="6" x2="18" y2="18"/>
+                            </svg>
+                        </button>
+                    </div>
+
+                    <div class="upload-grid">
+                        <!-- Left Eye (OS) -->
+                        <div class="card eye-upload-card" id="left-upload-card">
+                            <div class="eye-card-header">
+                                <div class="eye-card-title-group">
+                                    <div class="icon-tile" aria-hidden="true">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/>
+                                            <circle cx="12" cy="12" r="3"/>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <h3>Left Eye (OS)</h3>
+                                        <p>Oculus Sinister fundus image</p>
+                                    </div>
+                                </div>
+                                <span class="pill-badge pill-neutral" id="left-status-pill">Pending Upload</span>
+                            </div>
+
+                            <input type="file" id="left-eye-input" accept="image/jpeg,image/png,image/webp,image/*" hidden>
+                            <div class="dropzone-stage" id="left-dropzone" tabindex="0" role="button" aria-label="Upload Left Eye fundus image">
+                                <div class="dropzone-empty" id="left-empty-state">
+                                    <div class="dropzone-empty-icon">
+                                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                            <polyline points="17 8 12 3 7 8"/>
+                                            <line x1="12" y1="3" x2="12" y2="15"/>
+                                        </svg>
+                                    </div>
+                                    <strong>Drag &amp; drop Left Eye image</strong>
+                                    <span>or click to browse JPG, JPEG, or PNG</span>
+                                    <span class="dropzone-browse-pill">Choose File</span>
+                                </div>
+                                <img class="dropzone-preview-img" id="left-preview-img" alt="Left Eye fundus preview" hidden>
+                            </div>
+
+                            <div class="file-meta-bar empty" id="left-meta-bar">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <rect x="3" y="3" width="18" height="18" rx="2"/>
+                                    <circle cx="8.5" cy="8.5" r="1.5"/>
+                                    <polyline points="21 15 16 10 5 21"/>
+                                </svg>
+                                <div class="file-meta-info">
+                                    <div class="file-meta-name" id="left-file-name">No file selected</div>
+                                    <div class="file-meta-details" id="left-file-details">Max 16 MB · JPG, JPEG, PNG</div>
+                                </div>
+                            </div>
+
+                            <div class="eye-card-actions">
+                                <button type="button" class="btn-text-action btn-text-teal" id="left-replace-btn">
+                                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="17 1 21 5 17 9"/>
+                                        <path d="M3 11V9a4 4 0 0 1 4-4h14"/>
+                                        <polyline points="7 23 3 19 7 15"/>
+                                        <path d="M21 13v2a4 4 0 0 1-4 4H3"/>
+                                    </svg>
+                                    <span id="left-replace-label">Select File</span>
+                                </button>
+                                <button type="button" class="btn-text-action btn-text-danger" id="left-remove-btn" hidden>
+                                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="3 6 5 6 21 6"/>
+                                        <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>
+                                        <path d="M10 11v6"/>
+                                        <path d="M14 11v6"/>
+                                    </svg>
+                                    Remove
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Right Eye (OD) -->
+                        <div class="card eye-upload-card" id="right-upload-card">
+                            <div class="eye-card-header">
+                                <div class="eye-card-title-group">
+                                    <div class="icon-tile" aria-hidden="true">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/>
+                                            <circle cx="12" cy="12" r="3"/>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <h3>Right Eye (OD)</h3>
+                                        <p>Oculus Dexter fundus image</p>
+                                    </div>
+                                </div>
+                                <span class="pill-badge pill-neutral" id="right-status-pill">Pending Upload</span>
+                            </div>
+
+                            <input type="file" id="right-eye-input" accept="image/jpeg,image/png,image/webp,image/*" hidden>
+                            <div class="dropzone-stage" id="right-dropzone" tabindex="0" role="button" aria-label="Upload Right Eye fundus image">
+                                <div class="dropzone-empty" id="right-empty-state">
+                                    <div class="dropzone-empty-icon">
+                                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                            <polyline points="17 8 12 3 7 8"/>
+                                            <line x1="12" y1="3" x2="12" y2="15"/>
+                                        </svg>
+                                    </div>
+                                    <strong>Drag &amp; drop Right Eye image</strong>
+                                    <span>or click to browse JPG, JPEG, or PNG</span>
+                                    <span class="dropzone-browse-pill">Choose File</span>
+                                </div>
+                                <img class="dropzone-preview-img" id="right-preview-img" alt="Right Eye fundus preview" hidden>
+                            </div>
+
+                            <div class="file-meta-bar empty" id="right-meta-bar">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <rect x="3" y="3" width="18" height="18" rx="2"/>
+                                    <circle cx="8.5" cy="8.5" r="1.5"/>
+                                    <polyline points="21 15 16 10 5 21"/>
+                                </svg>
+                                <div class="file-meta-info">
+                                    <div class="file-meta-name" id="right-file-name">No file selected</div>
+                                    <div class="file-meta-details" id="right-file-details">Max 16 MB · JPG, JPEG, PNG</div>
+                                </div>
+                            </div>
+
+                            <div class="eye-card-actions">
+                                <button type="button" class="btn-text-action btn-text-teal" id="right-replace-btn">
+                                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="17 1 21 5 17 9"/>
+                                        <path d="M3 11V9a4 4 0 0 1 4-4h14"/>
+                                        <polyline points="7 23 3 19 7 15"/>
+                                        <path d="M21 13v2a4 4 0 0 1-4 4H3"/>
+                                    </svg>
+                                    <span id="right-replace-label">Select File</span>
+                                </button>
+                                <button type="button" class="btn-text-action btn-text-danger" id="right-remove-btn" hidden>
+                                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="3 6 5 6 21 6"/>
+                                        <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>
+                                        <path d="M10 11v6"/>
+                                        <path d="M14 11v6"/>
+                                    </svg>
+                                    Remove
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card upload-submit-bar">
+                        <div class="privacy-note">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <rect x="3" y="11" width="18" height="11" rx="2"/>
+                                <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                            </svg>
+                            <span>Images are processed securely for this screening session and are not stored permanently.</span>
+                        </div>
+
+                        <div class="submit-bar-actions">
+                            <button type="button" class="btn btn-secondary" id="load-sample-pair-btn">
+                                Load Sample Pair
+                            </button>
+                            <button type="button" class="btn btn-primary" id="analyze-btn" disabled>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M6 18h8"/>
+                                    <path d="M3 22h18"/>
+                                    <path d="M14 22a7 7 0 1 0 0-14h-1"/>
+                                    <path d="M9 14h2"/>
+                                    <path d="M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2Z"/>
+                                    <path d="M12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3"/>
+                                </svg>
+                                Analyze Images
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ====================================================
+                     VIEW 3: AI ANALYSIS LOADING
+                     ==================================================== -->
+                <section class="view-panel" id="view-analysis" aria-live="polite">
+                    <div class="analysis-wrapper">
+                        <div class="card analysis-card">
+                            <div class="analysis-ring-wrap" aria-hidden="true">
+                                <div class="analysis-ring"></div>
+                                <div class="analysis-ring-icon">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M6 18h8"/>
+                                        <path d="M3 22h18"/>
+                                        <path d="M14 22a7 7 0 1 0 0-14h-1"/>
+                                        <path d="M9 14h2"/>
+                                        <path d="M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2Z"/>
+                                        <path d="M12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3"/>
+                                    </svg>
+                                </div>
+                            </div>
+
+                            <h2>Analyzing Retinal Images</h2>
+                            <p class="analysis-desc">
+                                Three specialized AI screening models are evaluating both your Left Eye (OS) and Right Eye (OD) fundus photographs for potential signs of Diabetic Retinopathy, Age-related Macular Degeneration, and Glaucoma.
+                            </p>
+
+                            <div class="analysis-eyes-row">
+                                <div class="analysis-eye-tile">
+                                    <img class="analysis-eye-thumb" id="analysis-left-thumb" src="" alt="Left Eye being analyzed">
+                                    <div class="analysis-eye-info">
+                                        <h4>Left Eye (OS)</h4>
+                                        <div class="analysis-eye-file" id="analysis-left-name">OS_fundus.jpg</div>
+                                        <div class="analysis-eye-status">
+                                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                                                <path d="M21 12a9 9 0 1 1-6.219-8.56"/>
+                                            </svg>
+                                            <span>Evaluating...</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="analysis-eye-tile">
+                                    <img class="analysis-eye-thumb" id="analysis-right-thumb" src="" alt="Right Eye being analyzed">
+                                    <div class="analysis-eye-info">
+                                        <h4>Right Eye (OD)</h4>
+                                        <div class="analysis-eye-file" id="analysis-right-name">OD_fundus.jpg</div>
+                                        <div class="analysis-eye-status">
+                                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                                                <path d="M21 12a9 9 0 1 1-6.219-8.56"/>
+                                            </svg>
+                                            <span>Evaluating...</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="analysis-progress-block">
+                                <div class="analysis-progress-track">
+                                    <div class="analysis-progress-fill"></div>
+                                </div>
+                                <div class="analysis-progress-meta">
+                                    <span>Running bilateral screening models...</span>
+                                    <span>Please wait</span>
+                                </div>
+                            </div>
+
+                            <div class="analysis-footer">
+                                <button type="button" class="btn-text-action" id="cancel-analysis-btn" style="color: var(--text-primary);">
+                                    Cancel &amp; Return to Upload
+                                </button>
+                                <span style="font-size: 12.5px; color: var(--text-secondary);">Live model inference via /api/analyze</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ====================================================
+                     VIEW 4: SCREENING RESULTS
+                     ==================================================== -->
+                <section class="view-panel" id="view-results">
+                    <div class="card results-empty-card" id="results-empty-state">
+                        <div class="icon-tile">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="3" width="18" height="18" rx="2"/>
+                                <path d="M8 15v-3"/>
+                                <path d="M12 15V9"/>
+                                <path d="M16 15v-5"/>
+                            </svg>
+                        </div>
+                        <h3>No Screening Results Yet</h3>
+                        <p>Upload both Left Eye (OS) and Right Eye (OD) fundus photographs to run an AI screening, or analyze the sample fundus pair.</p>
+                        <div class="results-empty-actions">
+                            <button type="button" class="btn btn-primary" data-action="go-screening">Start New Screening</button>
+                            <button type="button" class="btn btn-secondary" id="results-empty-sample-btn">Analyze Sample Pair</button>
+                        </div>
+                    </div>
+
+                    <div id="results-content" hidden>
+                        <div class="card results-hero-card">
+                            <div class="results-hero-left">
+                                <div class="results-eyebrow" id="results-eyebrow">OVERALL SCREENING STATUS</div>
+                                <div class="results-status-badge" id="results-overall-badge"></div>
+                                <h2 id="results-overall-heading">Screening Complete</h2>
+                                <p id="results-overall-summary"></p>
+                            </div>
+                            <div class="results-hero-actions">
+                                <button type="button" class="btn btn-primary" id="view-recommendations-btn">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/>
+                                        <rect x="9" y="3" width="6" height="4" rx="1"/>
+                                        <path d="M9 14l2 2 4-4"/>
+                                    </svg>
+                                    View Recommendations
+                                </button>
+                                <button type="button" class="btn btn-secondary" id="review-images-btn">Review Images</button>
+                                <button type="button" class="btn btn-ghost-teal" data-action="new-screening">Start New Screening</button>
+                            </div>
+                        </div>
+
+                        <div class="legend-bar" aria-label="Severity Signal Legend">
+                            <span class="legend-title">Severity Signal Legend:</span>
+                            <div class="legend-items">
+                                <span class="legend-item">
+                                    <span class="pill-badge pill-success">✓ Below threshold</span>
+                                    <span>(&lt; 50%)</span>
+                                </span>
+                                <span class="legend-item">
+                                    <span class="pill-badge pill-warning">⚠ Moderate signal</span>
+                                    <span>(50% – 74%)</span>
+                                </span>
+                                <span class="legend-item">
+                                    <span class="pill-badge pill-danger">! High signal</span>
+                                    <span>(&ge; 75%)</span>
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="eye-results-grid" id="eye-results-grid"></div>
+
+                        <div class="card summary-card">
+                            <div class="summary-card-header">
+                                <h3>Screening Summary</h3>
+                                <p>Highest screening probability observed across Left (OS) and Right (OD) eyes</p>
+                            </div>
+                            <div class="summary-tiles-grid" id="summary-tiles-grid"></div>
+                        </div>
+
+                        <div class="card care-preview-card">
+                            <div class="section-header-row">
+                                <h3 class="section-title">Care Recommendations</h3>
+                                <button type="button" class="section-link" id="open-full-guidance-btn">Open Full Guidance</button>
+                            </div>
+                            <div class="care-preview-grid" id="care-preview-grid"></div>
+                        </div>
+
+                        <div class="notice-banner notice-info" role="note">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <circle cx="12" cy="12" r="9"/>
+                                <path d="M12 16v-4"/>
+                                <path d="M12 8h.01"/>
+                            </svg>
+                            <div>
+                                <strong>Important:</strong> These AI-generated probability scores are preliminary screening estimates, not a medical diagnosis. Only a qualified eye care professional can diagnose retinal conditions.
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ====================================================
+                     VIEW 5: CARE RECOMMENDATIONS
+                     ==================================================== -->
+                <section class="view-panel" id="view-recommendations">
+                    <button type="button" class="back-link-btn" id="back-to-results-btn">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="19" y1="12" x2="5" y2="12"/>
+                            <polyline points="12 19 5 12 12 5"/>
+                        </svg>
+                        Back to Screening Results
+                    </button>
+
+                    <div class="card rec-hero-card">
+                        <div>
+                            <div class="rec-hero-meta">
+                                <span class="pill-badge" id="rec-overall-pill">Overall Status</span>
+                                <span class="rec-hero-urgency-label" id="rec-urgency-subtitle"></span>
+                            </div>
+                            <h2>Recommended Next Steps</h2>
+                            <p id="rec-hero-description"></p>
+                        </div>
+                        <button type="button" class="btn btn-primary" data-action="new-screening">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/>
+                                <circle cx="12" cy="13" r="3"/>
+                            </svg>
+                            Start New Screening
+                        </button>
+                    </div>
+
+                    <div class="section-header-row">
+                        <h3 class="section-title">Detected Screening Signals &amp; Guidance</h3>
+                    </div>
+
+                    <div class="rec-list" id="rec-conditions-list"></div>
+
+                    <div class="card precautions-card" id="rec-precautions-card">
+                        <h3>
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--brand-primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 3L19 6V11C19 15.8 16 19.9 12 21C8 19.9 5 15.8 5 11V6L12 3Z"/>
+                                <path d="M9.5 12l1.75 1.75L15 10"/>
+                            </svg>
+                            General Precautions &amp; Eye Care Checklist
+                        </h3>
+                        <ul class="precautions-grid" id="rec-precautions-list"></ul>
+                    </div>
+
+                    <div class="notice-banner notice-warning" role="note">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="3" y="3" width="18" height="18" rx="4"/>
+                            <path d="M12 8v8"/>
+                            <path d="M8 12h8"/>
+                        </svg>
+                        <div>
+                            <strong>Consult a Qualified Ophthalmologist:</strong> Vision Shield provides educational screening estimates only. If you experience sudden vision changes, eye pain, or flashes of light, seek immediate in-person medical care.
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ====================================================
+                     VIEW 6: ABOUT VISION SHIELD
+                     ==================================================== -->
+                <section class="view-panel" id="view-about">
+                    <div class="card about-overview-card">
+                        <h2>Project Overview</h2>
+                        <p>
+                            Vision Shield is an AI-powered retinal screening platform built for healthcare professionals, ophthalmology students, medical researchers, and screening participants. It provides an accessible, structured way to evaluate bilateral retinal fundus photographs for potential signs of major vision-threatening conditions.
+                        </p>
+                    </div>
+
+                    <div class="section-header-row">
+                        <h3 class="section-title">Three Screened Eye Conditions</h3>
+                    </div>
+
+                    <div class="about-conditions-grid">
+                        <article class="card about-condition-card">
+                            <h4>Diabetic Retinopathy (DR)</h4>
+                            <p>A microvascular complication of diabetes that affects retinal blood vessels. Early screening helps identify subtle vascular changes before noticeable vision impairment occurs.</p>
+                        </article>
+                        <article class="card about-condition-card">
+                            <h4>Age-related Macular Degeneration (AMD)</h4>
+                            <p>A condition affecting the macula—the central region of the retina responsible for sharp, straight-ahead vision—often associated with drusen deposits.</p>
+                        </article>
+                        <article class="card about-condition-card">
+                            <h4>Glaucoma</h4>
+                            <p>A group of eye conditions that damage the optic nerve head, frequently linked to elevated intraocular pressure and progressive peripheral vision loss.</p>
+                        </article>
+                    </div>
+
+                    <div class="about-details-grid">
+                        <div class="card about-detail-card">
+                            <div class="about-detail-header">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <circle cx="12" cy="12" r="3"/>
+                                    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4"/>
+                                </svg>
+                                <h4>How the AI Screening Process Works</h4>
+                            </div>
+                            <div class="about-process-list">
+                                <p><strong>Bilateral Input:</strong> Both Left Eye (OS) and Right Eye (OD) fundus images are normalized to 384×384 RGB resolution for framing.</p>
+                                <p><strong>Specialized Models:</strong> Three dedicated EfficientNet-B0 deep learning classifiers evaluate each eye independently for DR, AMD, and Glaucoma patterns.</p>
+                                <p><strong>Threshold Decision:</strong> Per-eye probability scores are compared against the 50% screening threshold to generate an overall <span class="mono">NORMAL</span> or <span class="mono">REFER</span> status.</p>
+                            </div>
+                        </div>
+
+                        <div class="card about-detail-card">
+                            <div class="about-detail-header">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M12 3L19 6V11C19 15.8 16 19.9 12 21C8 19.9 5 15.8 5 11V6L12 3Z"/>
+                                    <rect x="9.5" y="10.5" width="5" height="4" rx="1"/>
+                                </svg>
+                                <h4>Image Privacy &amp; Data Handling</h4>
+                            </div>
+                            <p>
+                                Retinal photographs uploaded to Vision Shield are processed strictly for the active screening session and immediately deleted from the temporary upload directory once analysis finishes. No personally identifiable patient records are required to run a screening, and uploaded images are not retained for third-party model training.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="notice-banner notice-info" role="note">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="9"/>
+                            <path d="M12 16v-4"/>
+                            <path d="M12 8h.01"/>
+                        </svg>
+                        <div>
+                            <strong>Medical Disclaimer &amp; Platform Limitations:</strong> Vision Shield is a research and educational screening aid, not a cleared or approved diagnostic medical device. AI-generated probability scores are screening estimates only and can be affected by image quality, lighting, or media opacity. They do not replace a comprehensive eye examination or clinical judgment by a qualified ophthalmologist.
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ====================================================
+                     VIEW 7: SETTINGS
+                     ==================================================== -->
+                <section class="view-panel" id="view-settings">
+                    <div class="settings-grid">
+                        <div class="card settings-card">
+                            <h3>AI Backend &amp; Model Status</h3>
+                            <p class="settings-card-sub">Live status check from the connected Flask inference server (<span class="mono">/api/health</span>).</p>
+
+                            <div class="health-status-box">
+                                <div class="health-row">
+                                    <span>Server Status</span>
+                                    <span class="pill-badge pill-neutral" id="health-status-pill">Checking...</span>
+                                </div>
+                                <div class="health-row">
+                                    <span>Loaded PyTorch Models</span>
+                                    <strong id="health-models-count">—</strong>
+                                </div>
+                                <div class="health-row">
+                                    <span>Active Decision Threshold</span>
+                                    <strong class="mono">50.0% (0.50)</strong>
+                                </div>
+                            </div>
+
+                            <div class="settings-actions">
+                                <button type="button" class="btn btn-secondary" id="refresh-health-btn">Refresh Server Status</button>
+                            </div>
+                        </div>
+
+                        <div class="card settings-card">
+                            <h3>Workspace &amp; Display Preferences</h3>
+                            <p class="settings-card-sub">Customize practitioner display labels and probability formatting stored locally in your browser.</p>
+
+                            <form id="settings-form">
+                                <div class="form-field">
+                                    <label for="setting-practitioner-name">Practitioner Display Name</label>
+                                    <input type="text" class="form-input" id="setting-practitioner-name" value="Dr. Elena Vance" maxlength="60">
+                                </div>
+                                <div class="form-field">
+                                    <label for="setting-practitioner-role">Department / Role</label>
+                                    <input type="text" class="form-input" id="setting-practitioner-role" value="Ophthalmology Research" maxlength="60">
+                                </div>
+                                <div class="form-field">
+                                    <label for="setting-precision">Probability Score Precision</label>
+                                    <select class="form-select" id="setting-precision">
+                                        <option value="1">1 Decimal Place (e.g. 82.4%)</option>
+                                        <option value="0">Whole Number (e.g. 82%)</option>
+                                    </select>
+                                </div>
+
+                                <div class="settings-actions">
+                                    <button type="submit" class="btn btn-primary">Save Preferences</button>
+                                    <button type="button" class="btn btn-secondary" id="clear-session-btn">Clear Current Session</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <!-- Review Images Modal -->
+    <div class="modal-overlay" id="image-review-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal-dialog">
+            <div class="modal-header">
+                <h3 id="modal-title">Bilateral Fundus Image Review</h3>
+                <button type="button" class="modal-close-btn" id="close-modal-btn" aria-label="Close modal">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"/>
+                        <line x1="6" y1="6" x2="18" y2="18"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-images-grid">
+                    <div class="modal-eye-frame">
+                        <h4>Left Eye (OS)</h4>
+                        <p id="modal-left-meta">—</p>
+                        <div class="modal-eye-img-box">
+                            <img id="modal-left-img" src="" alt="Left Eye full preview">
+                        </div>
+                    </div>
+                    <div class="modal-eye-frame">
+                        <h4>Right Eye (OD)</h4>
+                        <p id="modal-right-meta">—</p>
+                        <div class="modal-eye-img-box">
+                            <img id="modal-right-img" src="" alt="Right Eye full preview">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script type="module" src="/js/app.js"></script>
+</body>
+</html>

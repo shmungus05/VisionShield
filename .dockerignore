@@ -1,0 +1,7 @@
+.vscode
+__pycache__
+*.pyc
+backend/uploads/*
+.git
+.gitignore
+VisionShield.svg

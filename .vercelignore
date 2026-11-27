@@ -1,0 +1,8 @@
+backend/models/*.pth
+backend/uploads
+__pycache__
+*.pyc
+.vscode
+VisionShield.svg
+Dockerfile
+.dockerignore
